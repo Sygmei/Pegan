@@ -1,0 +1,6 @@
+.git
+.github
+.kubeconfig.yaml
+helm
+README.md
+**/*_test.go
