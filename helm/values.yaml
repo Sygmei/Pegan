@@ -23,13 +23,12 @@ secrets:
     secretKey: token-pepper
 
 ingress:
-  enabled: false
+  enabled: true
   className: traefik
-  host: pegan.example.com
+  domain: pegan.obencorp.dev
   tls:
     enabled: true
-    secretName: pegan-tls
-  annotations: {}
+    secretName: pegan-cert-tls
 
 resources:
   requests:

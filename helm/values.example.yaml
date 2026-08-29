@@ -20,7 +20,7 @@ secrets:
 ingress:
   enabled: true
   className: traefik
-  host: clipboard.example.com
+  domain: clipboard.example.com
   tls:
     enabled: true
-    secretName: clipboard-tls
+    secretName: clipboard-cert-tls

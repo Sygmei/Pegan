@@ -35,6 +35,25 @@ curl -sS -X POST https://clipboard.example.com/copy \
 
 Operational endpoints `/healthz` and `/readyz` are also provided for Kubernetes probes.
 
+## Nushell modules
+
+The repository includes separate administrator and user modules:
+
+```nu
+use ./pegan.admin.nu *
+use ./pegan.user.nu *
+
+$env.PEGAN_ADMIN_TOKEN = "..."
+$env.PEGAN_USER_TOKEN = (pegan admin create-user)
+
+pegan user copy "text to keep"
+pegan user paste
+pegan user copy-auto
+pegan user paste-auto
+```
+
+Set `PEGAN_URL` to override the default `https://pegan.obencorp.dev`. The admin module returns the newly created user token so it can be assigned directly to `PEGAN_USER_TOKEN`; it does not persist or print the administrator token.
+
 ## Configuration
 
 Required environment variables:
@@ -67,8 +86,10 @@ Deploy with a real hostname and TLS Secret:
 ```sh
 helm upgrade --install pegan ./helm -n pegan --create-namespace \
   --set ingress.enabled=true \
-  --set ingress.host=clipboard.example.com \
-  --set ingress.tls.secretName=clipboard-tls
+  --set ingress.domain=clipboard.example.com \
+  --set ingress.tls.secretName=clipboard-cert-tls
 ```
+
+The chart uses the existing cert-manager `ClusterIssuer` named `letsencrypt-prod` and the Traefik `https-redirect-mw` middleware convention used by the cluster.
 
 The container is a static distroless image and runs as UID/GID `65532`, with privilege escalation disabled, all Linux capabilities dropped, a read-only root filesystem, and the default seccomp profile.
