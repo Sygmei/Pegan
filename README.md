@@ -54,6 +54,19 @@ pegan user paste-auto
 
 Set `PEGAN_URL` to override the default `https://pegan.obencorp.dev`. The admin module returns the newly created user token so it can be assigned directly to `PEGAN_USER_TOKEN`; it does not persist or print the administrator token.
 
+When the service is reached through a local LightningBNB TCP tunnel, set its local port instead of changing `PEGAN_URL`. This keeps the public hostname for TLS certificate validation and ingress routing:
+
+```nu
+$env.PEGAN_TUNNEL_PORT = "1443"
+$env.PEGAN_ADMIN_TOKEN = "..."
+$env.PEGAN_USER_TOKEN = (pegan admin create-user)
+
+pegan user copy "text to keep"
+pegan user paste
+```
+
+Tunnel mode requires `curl`, which Nushell uses only for its hostname-preserving `--connect-to` option. Leave `PEGAN_TUNNEL_PORT` unset for normal direct HTTPS access.
+
 ## Configuration
 
 Required environment variables:
